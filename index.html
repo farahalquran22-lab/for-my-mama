@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لماما من فرح</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe1ee, #f8c8dc, #ead8f5);
+  background-attachment: fixed;
+  color: #803451;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 18px;
+}
+
+.card {
+  background: rgba(255,255,255,0.9);
+  padding: 35px 22px;
+  margin: 25px 0;
+  border-radius: 28px;
+  box-shadow: 0 15px 40px #d46b9b44;
+  animation: appear .7s ease;
+}
+
+h1 {
+  font-size: 35px;
+  color: #d63384;
+}
+
+h2 {
+  color: #c13b79;
+}
+
+p {
+  font-size: 18px;
+  line-height: 2.1;
+}
+
+button {
+  background: #ed6ca7;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 25px;
+  margin: 10px 5px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #d63384;
+}
+
+.secondary {
+  background: #b785a0;
+}
+
+.hidden {
+  display: none;
+}
+
+.badge {
+  display: inline-block;
+  background: #ffe0ed;
+  color: #c13b79;
+  padding: 10px 17px;
+  border-radius: 25px;
+  font-size: 13px;
+}
+
+#counter {
+  font-size: 42px;
+  font-weight: bold;
+  color: #d63384;
+}
+
+.progress {
+  background: #f4cadc;
+  height: 14px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+#bar {
+  height: 100%;
+  width: 0%;
+  background: #e85d9b;
+  transition: .2s;
+}
+
+.no-button {
+  position: relative;
+  background: #b785a0;
+  transition: transform .15s ease;
+}
+
+.heart {
+  position: fixed;
+  pointer-events: none;
+  animation: floatUp 3s linear forwards;
+  z-index: 10;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-220px) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+footer {
+  padding: 25px;
+  font-size: 13px;
+  color: #a65b7e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<section class="card" id="welcome">
+  <span class="badge">MADE BY FARAH</span>
+
+  <h1>اهلا ماما 💗</h1>
+
+  <p>
+    قبل ما تبدأي بدي احكيلك شغلة
+    <br>
+    انا تعبت ع هالموقع وع البرمجة عشانك
+    <br>
+    يعني ممنوع تسكريه بالنص
+    <br>
+    ولا تضحكي علي لاني عنجد تعبت 😂
+  </p>
+
+  <p>
+    وعندك كم سؤال صغير
+    <br>
+    جاوبي بصراحة
+    <br>
+    مع اني مش معطيتك حرية الاختيار
+  </p>
+
+  <button onclick="next('welcome','question1')">
+    يلا نبدأ
+  </button>
+</section>
+
+
+<section class="card hidden" id="question1">
+  <h2>السؤال الاول</h2>
+
+  <p>ماما بتحبيني؟</p>
+
+  <button onclick="loveAnswer('question1','question2')">
+    بحبك يا فرح
+  </button>
+
+  <button class="no-button"
+    onmouseenter="escapeButton(this)"
+    onclick="escapeButton(this)">
+    لا
+  </button>
+
+  <p class="warning"></p>
+</section>
+
+
+<section class="card hidden" id="question2">
+  <h2>طيب لحظة 😂</h2>
+
+  <p>
+    بتحبيني جد
+    <br>
+    ولا بس عشان اخلص اسئلة
+  </p>
+
+  <button onclick="loveAnswer('question2','question3')">
+    بحبك جد يا فرح
+  </button>
+
+  <button class="no-button"
+    onmouseenter="escapeButton(this)"
+    onclick="escapeButton(this)">
+    لا
+  </button>
+
+  <p class="warning"></p>
+</section>
+
+
+<section class="card hidden" id="question3">
+  <h2>مش مقتنعة لسه</h2>
+
+  <p>طيب قديش بتحبيني؟</p>
+
+  <button onclick="loveAnswer('question3','question4')">
+    قد الدنيا واكثر
+  </button>
+
+  <button class="no-button"
+    onmouseenter="escapeButton(this)"
+    onclick="escapeButton(this)">
+    ولا اشي
+  </button>
+
+  <p class="warning"></p>
+</section>
+
+
+<section class="card hidden" id="question4">
+  <h2>سؤال مهم كتير</h2>
+
+  <p>
+    بتسامحيني ع كل مرة غلبتك فيها؟
+    <br>
+    وبالذات لما اعصبك؟
+  </p>
+
+  <button onclick="loveAnswer('question4','test')">
+    مسامحتك يا فرح
+  </button>
+
+  <button class="no-button"
+    onmouseenter="escapeButton(this)"
+    onclick="escapeButton(this)">
+    لا
+  </button>
+
+  <p class="warning"></p>
+</section>
+
+
+<section class="card hidden" id="test">
+  <span class="badge">MAMA LOVE TEST</span>
+
+  <h2>اختبار الصبر 😂</h2>
+
+  <p>
+    بما انك بتحبيني كتير
+    <br>
+    لازم تثبتيلي
+    <br>
+    اكبسـي بحب فرح 30 مرة
+    <br>
+    اه 30 مرة
+    <br>
+    لا تناقشيني انا اللي برمجت الموقع
+  </p>
+
+  <div id="counter">0 / 30</div>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <button onclick="loveClick()">
+    بحب فرح
+  </button>
+
+  <p id="comment">يلا ماما شدّي حيلك</p>
+</section>
+
+
+<section class="card hidden" id="message">
+  <span class="badge">FROM FARAH</span>
+
+  <h2>لماما 🤍</h2>
+
+  <p>
+    ماما بعرف انك بتتعبي معنا كتير
+    <br>
+    وبعرف اني انا بالذات بغلبك
+    <br>
+    وبعصبك احيانا وبخليكي تحكيلي نفس الحكي مليون مرة
+  </p>
+
+  <p>
+    وبعرف انك بتتحملي اشياء كتير عشاننا
+    <br>
+    ويمكن مرات ما بنحس قديش بتتعبي
+    <br>
+    ولا بنشكرك زي ما لازم
+  </p>
+
+  <p>
+    بس والله يا ماما انا بحبك كتير
+    <br>
+    وبحب وجودك بحياتي
+    <br>
+    وبحب لما تهتمي فيني حتى لو كنت اعمل حالي مش مهتمة
+  </p>
+
+  <p>
+    وبعرف انك بتخافي علينا
+    <br>
+    وبتفكري فينا قبل حالك
+    <br>
+    وبتحاولي دايما تعملي اللي فيه الخير النا
+  </p>
+
+  <p>
+    وبدي احكيلك اني مقدرة كل اشي بتعمليه
+    <br>
+    حتى الاشياء الصغيرة اللي يمكن تفكري اني مش منتبهة الها
+  </p>
+
+  <p>
+    وبدي منك تسامحيني ع كل مرة زعلتك فيها
+    <br>
+    او رديت عليكي بطريقة مش حلوة
+    <br>
+    او خليتك تتعبي بسببي
+  </p>
+
+  <p>
+    ورح احاول اكون بنت اهدا
+    <br>
+    وما اغلبك كتير
+    <br>
+    بس ما بوعدك اني رح اصير ملاك فجأة 😂
+  </p>
+
+  <p>
+    بحبك يا ماما
+    <br>
+    والله يخليكي النا
+    <br>
+    وما يحرمني منك ابدا
+  </p>
+
+  <h2>بحبك كتير كتير يا ماما 🤍</h2>
+
+  <button onclick="next('message','final')">
+    كملي يا ماما
+  </button>
+</section>
+
+
+<section class="card hidden" id="final">
+  <span class="badge">FINAL RESULT</span>
+
+  <h1>مبروك يا ماما 😂</h1>
+
+  <p>
+    بعد كل هالاسئلة
+    <br>
+    وبعد 30 كبسة
+    <br>
+    وبعد ما حاولتي تكبسي لا وفشلتي
+  </p>
+
+  <h2>تم اثبات انك بتحبي فرح</h2>
+
+  <p>
+    بس عندي سؤال اخير
+    <br>
+    بتحبيني؟
+  </p>
+
+  <button onclick="finalLove()">
+    بحبك يا فرح
+  </button>
+
+  <button class="no-button"
+    onmouseenter="escapeButton(this)"
+    onclick="escapeButton(this)">
+    لا
+  </button>
+
+  <p class="warning"></p>
+  <p id="finalMessage"></p>
+
+  <button class="secondary" onclick="restart()">
+    اعيد التحقيق من الاول 😂
+  </button>
+</section>
+
+<footer>
+  Made with love by Farah
+</footer>
+
+</div>
+
+<script>
+function next(current, nextSection) {
+  document.getElementById(current).classList.add("hidden");
+  document.getElementById(nextSection).classList.remove("hidden");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function loveAnswer(current, nextSection) {
+  createHearts();
+  next(current, nextSection);
+}
+
+let escapes = 0;
+
+function escapeButton(btn) {
+  escapes++;
+
+  btn.style.transform =
+    `translate(${Math.random()*120-60}px,
+    ${Math.random()*100-50}px)`;
+
+  const messages = [
+    "لا وين 😂",
+    "الزر مش موافق",
+    "جربي مرة ثانية",
+    "خلص احكي بحبك",
+    "فرح مستنية الجواب"
+  ];
+
+  const warning = btn.parentElement.querySelector(".warning");
+
+  if (warning) {
+    warning.textContent =
+      messages[escapes % messages.length];
+  }
+}
+
+let clicks = 0;
+
+function loveClick() {
+  if (clicks >= 30) return;
+
+  clicks++;
+
+  document.getElementById("counter").textContent =
+    clicks + " / 30";
+
+  document.getElementById("bar").style.width =
+    (clicks / 30 * 100) + "%";
+
+  const comments = [
+    "لسه بالبداية 😂",
+    "شدي حيلك يا ماما",
+    "واضح انك تعبتي",
+    "بحب الاصرار هاد",
+    "كملي ما ضل كتير",
+    "فرح مبسوطة فيكي",
+    "خلص قربتي"
+  ];
+
+  document.getElementById("comment").textContent =
+    comments[Math.min(
+      Math.floor(clicks / 5),
+      comments.length - 1
+    )];
+
+  if (clicks % 5 === 0) {
+    createHearts();
+  }
+
+  if (clicks === 30) {
+    setTimeout(() => {
+      next("test","message");
+    }, 700);
+  }
+}
+
+let finalClicks = 0;
+
+function finalLove() {
+  finalClicks++;
+  createHearts();
+
+  const messages = [
+    "متأكدة 😂",
+    "طيب كمان مرة",
+    "مش سامعة",
+    "احكيها من قلبك",
+    "خلص صدقتك يا ماما 🤍"
+  ];
+
+  document.getElementById("finalMessage").textContent =
+    messages[Math.min(finalClicks - 1, messages.length - 1)];
+}
+
+function createHearts() {
+  for (let i = 0; i < 12; i++) {
+    setTimeout(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+
+      heart.textContent = ["💗","🤍","✨"][
+        Math.floor(Math.random() * 3)
+      ];
+
+      heart.style.left = Math.random() * 95 + "vw";
+      heart.style.top = (40 + Math.random() * 40) + "vh";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 3000);
+    }, i * 80);
+  }
+}
+
+function restart() {
+  location.reload();
+}
+</script>
+
+</body>
+</html>
